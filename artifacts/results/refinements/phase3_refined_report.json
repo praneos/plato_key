@@ -1,0 +1,968 @@
+{
+  "runtime_seconds": 1688.1,
+  "models": [
+    "Qwen/Qwen2.5-1.5B",
+    "HuggingFaceTB/SmolLM2-1.7B",
+    "ibm-granite/granite-3.1-2b-base"
+  ],
+  "baseline_layers": {
+    "Qwen2.5-1.5B": 9,
+    "SmolLM2-1.7B": 11,
+    "granite-3.1-2b-base": 9
+  },
+  "refined_layers": {
+    "Qwen2.5-1.5B": 9,
+    "SmolLM2-1.7B": 10,
+    "granite-3.1-2b-base": 9
+  },
+  "smollm2_hub_sweep_val": {
+    "4": {
+      "smol_to_granite": 0.165,
+      "chain_qwen_smol_granite": 0.66,
+      "smol_to_qwen": 0.275,
+      "chain_granite_smol_qwen": 0.12,
+      "qwen_to_smol": 0.045,
+      "granite_to_smol": 0.035,
+      "mean_4dir_bidirectional": 0.13,
+      "mean_6way_hub_score": 0.2167
+    },
+    "5": {
+      "smol_to_granite": 0.115,
+      "chain_qwen_smol_granite": 0.685,
+      "smol_to_qwen": 0.215,
+      "chain_granite_smol_qwen": 0.12,
+      "qwen_to_smol": 0.05,
+      "granite_to_smol": 0.04,
+      "mean_4dir_bidirectional": 0.105,
+      "mean_6way_hub_score": 0.2042
+    },
+    "6": {
+      "smol_to_granite": 0.09,
+      "chain_qwen_smol_granite": 0.68,
+      "smol_to_qwen": 0.215,
+      "chain_granite_smol_qwen": 0.15,
+      "qwen_to_smol": 0.05,
+      "granite_to_smol": 0.055,
+      "mean_4dir_bidirectional": 0.1025,
+      "mean_6way_hub_score": 0.2067
+    },
+    "7": {
+      "smol_to_granite": 0.27,
+      "chain_qwen_smol_granite": 0.34,
+      "smol_to_qwen": 0.32,
+      "chain_granite_smol_qwen": 0.1,
+      "qwen_to_smol": 0.48,
+      "granite_to_smol": 0.145,
+      "mean_4dir_bidirectional": 0.3038,
+      "mean_6way_hub_score": 0.2758
+    },
+    "8": {
+      "smol_to_granite": 0.265,
+      "chain_qwen_smol_granite": 0.315,
+      "smol_to_qwen": 0.335,
+      "chain_granite_smol_qwen": 0.095,
+      "qwen_to_smol": 0.41,
+      "granite_to_smol": 0.125,
+      "mean_4dir_bidirectional": 0.2838,
+      "mean_6way_hub_score": 0.2575
+    },
+    "9": {
+      "smol_to_granite": 0.37,
+      "chain_qwen_smol_granite": 0.295,
+      "smol_to_qwen": 0.42,
+      "chain_granite_smol_qwen": 0.1,
+      "qwen_to_smol": 0.36,
+      "granite_to_smol": 0.095,
+      "mean_4dir_bidirectional": 0.3112,
+      "mean_6way_hub_score": 0.2733
+    },
+    "10": {
+      "smol_to_granite": 0.38,
+      "chain_qwen_smol_granite": 0.305,
+      "smol_to_qwen": 0.45,
+      "chain_granite_smol_qwen": 0.095,
+      "qwen_to_smol": 0.39,
+      "granite_to_smol": 0.105,
+      "mean_4dir_bidirectional": 0.3313,
+      "mean_6way_hub_score": 0.2875
+    }
+  },
+  "chaining": [
+    {
+      "chain": "Qwen2.5-1.5B \u2192 SmolLM2-1.7B \u2192 granite-3.1-2b-base",
+      "source": "Qwen/Qwen2.5-1.5B",
+      "middle": "HuggingFaceTB/SmolLM2-1.7B",
+      "recipient": "ibm-granite/granite-3.1-2b-base",
+      "layers": [
+        9,
+        10,
+        9
+      ],
+      "direct_acc": 0.4601,
+      "chained_acc": 0.2515,
+      "pct_of_direct": 54.7,
+      "baseline_layers": [
+        9,
+        11,
+        9
+      ],
+      "baseline_direct_acc": 0.4601,
+      "baseline_chained_acc": 0.2699,
+      "baseline_pct_of_direct": 58.7,
+      "delta_pct_of_direct": -4.0
+    },
+    {
+      "chain": "SmolLM2-1.7B \u2192 Qwen2.5-1.5B \u2192 granite-3.1-2b-base",
+      "source": "HuggingFaceTB/SmolLM2-1.7B",
+      "middle": "Qwen/Qwen2.5-1.5B",
+      "recipient": "ibm-granite/granite-3.1-2b-base",
+      "layers": [
+        10,
+        9,
+        9
+      ],
+      "direct_acc": 0.3497,
+      "chained_acc": 0.3558,
+      "pct_of_direct": 101.8,
+      "baseline_layers": [
+        11,
+        9,
+        9
+      ],
+      "baseline_direct_acc": 0.3558,
+      "baseline_chained_acc": 0.3742,
+      "baseline_pct_of_direct": 105.2,
+      "delta_pct_of_direct": -3.4
+    },
+    {
+      "chain": "granite-3.1-2b-base \u2192 SmolLM2-1.7B \u2192 Qwen2.5-1.5B",
+      "source": "ibm-granite/granite-3.1-2b-base",
+      "middle": "HuggingFaceTB/SmolLM2-1.7B",
+      "recipient": "Qwen/Qwen2.5-1.5B",
+      "layers": [
+        9,
+        10,
+        9
+      ],
+      "direct_acc": 0.3405,
+      "chained_acc": 0.1472,
+      "pct_of_direct": 43.2,
+      "baseline_layers": [
+        9,
+        11,
+        9
+      ],
+      "baseline_direct_acc": 0.3405,
+      "baseline_chained_acc": 0.1472,
+      "baseline_pct_of_direct": 43.2,
+      "delta_pct_of_direct": 0.0
+    },
+    {
+      "chain": "SmolLM2-1.7B \u2192 granite-3.1-2b-base \u2192 Qwen2.5-1.5B",
+      "source": "HuggingFaceTB/SmolLM2-1.7B",
+      "middle": "ibm-granite/granite-3.1-2b-base",
+      "recipient": "Qwen/Qwen2.5-1.5B",
+      "layers": [
+        10,
+        9,
+        9
+      ],
+      "direct_acc": 0.4571,
+      "chained_acc": 0.4325,
+      "pct_of_direct": 94.6,
+      "baseline_layers": [
+        11,
+        9,
+        9
+      ],
+      "baseline_direct_acc": 0.4755,
+      "baseline_chained_acc": 0.4632,
+      "baseline_pct_of_direct": 97.4,
+      "delta_pct_of_direct": -2.8
+    },
+    {
+      "chain": "Qwen2.5-1.5B \u2192 granite-3.1-2b-base \u2192 SmolLM2-1.7B",
+      "source": "Qwen/Qwen2.5-1.5B",
+      "middle": "ibm-granite/granite-3.1-2b-base",
+      "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+      "layers": [
+        9,
+        9,
+        10
+      ],
+      "direct_acc": 0.4018,
+      "chained_acc": 0.3466,
+      "pct_of_direct": 86.3,
+      "baseline_layers": [
+        9,
+        9,
+        11
+      ],
+      "baseline_direct_acc": 0.3712,
+      "baseline_chained_acc": 0.362,
+      "baseline_pct_of_direct": 97.5,
+      "delta_pct_of_direct": -11.2
+    },
+    {
+      "chain": "granite-3.1-2b-base \u2192 Qwen2.5-1.5B \u2192 SmolLM2-1.7B",
+      "source": "ibm-granite/granite-3.1-2b-base",
+      "middle": "Qwen/Qwen2.5-1.5B",
+      "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+      "layers": [
+        9,
+        9,
+        10
+      ],
+      "direct_acc": 0.1012,
+      "chained_acc": 0.1135,
+      "pct_of_direct": 112.1,
+      "baseline_layers": [
+        9,
+        9,
+        11
+      ],
+      "baseline_direct_acc": 0.1166,
+      "baseline_chained_acc": 0.1534,
+      "baseline_pct_of_direct": 131.6,
+      "delta_pct_of_direct": -19.5
+    }
+  ],
+  "chaining_summary": {
+    "baseline_median_pct_of_direct": 97.5,
+    "refined_median_pct_of_direct": 90.4,
+    "baseline_mean_pct_of_direct": 88.9,
+    "refined_mean_pct_of_direct": 82.1
+  },
+  "pca_components": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "pca_results": {
+    "Qwen2.5-1.5B \u2192 granite-3.1-2b-base": {
+      "full": 0.4601,
+      "16": 0.2393,
+      "32": 0.3589,
+      "64": 0.3957,
+      "128": 0.4663,
+      "256": 0.4847,
+      "512": 0.4693,
+      "1024": 0.4785
+    },
+    "granite-3.1-2b-base \u2192 Qwen2.5-1.5B": {
+      "full": 0.3405,
+      "16": 0.1472,
+      "32": 0.2178,
+      "64": 0.2699,
+      "128": 0.2822,
+      "256": 0.319,
+      "512": 0.3374,
+      "1024": 0.3344
+    }
+  },
+  "pca_rel_pct_of_full": {
+    "Qwen2.5-1.5B \u2192 granite-3.1-2b-base": [
+      52.0,
+      78.0,
+      86.0,
+      101.3,
+      105.3,
+      102.0,
+      104.0
+    ],
+    "granite-3.1-2b-base \u2192 Qwen2.5-1.5B": [
+      43.2,
+      64.0,
+      79.3,
+      82.9,
+      93.7,
+      99.1,
+      98.2
+    ]
+  },
+  "dark_memories_refined": [
+    {
+      "pair": "Qwen2.5-1.5B \u2192 granite-3.1-2b-base",
+      "total_raw_heldout_misses": 528,
+      "n_formatting_misses_dropped": 45,
+      "pct_formatting_misses_dropped": 8.5,
+      "n_misses_checked": 350,
+      "n_dark_memories": 307,
+      "dark_pct_of_misses": 87.7,
+      "check_counts": {
+        "3shot": 174,
+        "paraphrase": 110,
+        "rank50": 231
+      },
+      "plato_recovered_count": 110,
+      "plato_recovery_pct": 35.8,
+      "shuffled_ctrl_count": 41,
+      "shuffled_ctrl_pct": 13.4,
+      "random_ctrl_count": 38,
+      "random_ctrl_pct": 12.4,
+      "strict_entity_subset": {
+        "n_dark_memories": 227,
+        "plato_recovered_count": 82,
+        "plato_recovery_pct": 36.1,
+        "shuffled_ctrl_count": 30,
+        "shuffled_ctrl_pct": 13.2,
+        "random_ctrl_count": 28,
+        "random_ctrl_pct": 12.3
+      },
+      "sample_unlocked": [
+        {
+          "prompt": "The native language of Daniel-Rops is",
+          "subject": "Daniel-Rops",
+          "true_answer": "French",
+          "recipient_original": "the",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": false
+        },
+        {
+          "prompt": "The native language of Cyril Collard is",
+          "subject": "Cyril Collard",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "The native language of Marc Dolez is",
+          "subject": "Marc Dolez",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "The native language of Edurne is",
+          "subject": "Edurne",
+          "true_answer": "Spanish",
+          "recipient_original": "Bas",
+          "recipient_after_donor_key": "Spanish.\n\nEd",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "The native language of Isabelle Nanty is",
+          "subject": "Isabelle Nanty",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "The native language of Patrick Chamoiseau is",
+          "subject": "Patrick Chamoiseau",
+          "true_answer": "French",
+          "recipient_original": "Cre",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "The native language of Alfred Capus is",
+          "subject": "Alfred Capus",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "The native language of Allan Kardec is",
+          "subject": "Allan Kardec",
+          "true_answer": "French",
+          "recipient_original": "Port",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "The native language of Paul Le Person is",
+          "subject": "Paul Le Person",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "The native language of Orane Demazis is",
+          "subject": "Orane Demazis",
+          "true_answer": "French",
+          "recipient_original": "a",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": false
+        },
+        {
+          "prompt": "The native language of Giovanni Boccaccio is",
+          "subject": "Giovanni Boccaccio",
+          "true_answer": "Italian",
+          "recipient_original": "not",
+          "recipient_after_donor_key": "Italian.\n\nWhat",
+          "is_strict_entity_miss": false
+        },
+        {
+          "prompt": "The native language of Denis Robert is",
+          "subject": "Denis Robert",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Bobbi Humphrey performs music in the genre of",
+          "subject": "Bobbi Humphrey",
+          "true_answer": "jazz",
+          "recipient_original": "pop",
+          "recipient_after_donor_key": "jazz.\n\n**",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Jon Hassell performs music in the genre of",
+          "subject": "Jon Hassell",
+          "true_answer": "jazz",
+          "recipient_original": "ambient",
+          "recipient_after_donor_key": "jazz fusion.",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Michael Mantler performs music in the genre of",
+          "subject": "Michael Mantler",
+          "true_answer": "jazz",
+          "recipient_original": "class",
+          "recipient_after_donor_key": "jazz.\n\n**",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Rosenberg Trio performs music in the genre of",
+          "subject": "Rosenberg Trio",
+          "true_answer": "jazz",
+          "recipient_original": "class",
+          "recipient_after_donor_key": "jazz, and is known",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Dirty Dozen Brass Band performs music in the genre of",
+          "subject": "Dirty Dozen Brass Band",
+          "true_answer": "jazz",
+          "recipient_original": "New Orleans jazz",
+          "recipient_after_donor_key": "jazz.\n\n**",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Art Farmer performs music in the genre of",
+          "subject": "Art Farmer",
+          "true_answer": "jazz",
+          "recipient_original": "country",
+          "recipient_after_donor_key": "Jazz.\n\n**",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Lena Horne performs music in the genre of",
+          "subject": "Lena Horne",
+          "true_answer": "jazz",
+          "recipient_original": "class",
+          "recipient_after_donor_key": "jazz. She is a",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Rhythm-a-Ning performs music in the genre of",
+          "subject": "Rhythm-a-Ning",
+          "true_answer": "jazz",
+          "recipient_original": "R",
+          "recipient_after_donor_key": "jazz, and is a",
+          "is_strict_entity_miss": true
+        }
+      ],
+      "control_ablation_diagnostic": {
+        "mean_ablation_mu_b_pct": 13.0,
+        "random_rotation_pct": 12.4,
+        "plato_only_not_random_count": 85,
+        "plato_only_not_random_pct": 27.7,
+        "random_hits_by_relation": {
+          "official_language": 9,
+          "native_language": 6,
+          "music_genre": 5,
+          "headquarters": 4,
+          "language_spoken": 3,
+          "citizenship": 3,
+          "network": 3,
+          "continent": 2,
+          "country": 1,
+          "manufacturer": 1,
+          "developer": 1
+        },
+        "random_hits_by_answer": {
+          "French": 5,
+          "jazz": 5,
+          "English": 5,
+          "Russian": 3,
+          "France": 2,
+          "Poland": 2,
+          "NBC": 2,
+          "Italian": 1,
+          "Latin": 1,
+          "German": 1,
+          "Dublin": 1,
+          "Stockholm": 1,
+          "Edmonton": 1,
+          "Tehran": 1,
+          "Apple": 1,
+          "Microsoft": 1,
+          "Asia": 1,
+          "Antarctica": 1,
+          "Ukrainian": 1,
+          "Hindi": 1,
+          "ESPN": 1
+        }
+      },
+      "baseline_plato_recovery_pct": 34.5,
+      "baseline_shuffled_ctrl_pct": 12.3,
+      "baseline_random_ctrl_pct": 12.6
+    },
+    {
+      "pair": "granite-3.1-2b-base \u2192 Qwen2.5-1.5B",
+      "total_raw_heldout_misses": 1286,
+      "n_formatting_misses_dropped": 430,
+      "pct_formatting_misses_dropped": 33.4,
+      "n_misses_checked": 350,
+      "n_dark_memories": 249,
+      "dark_pct_of_misses": 71.1,
+      "check_counts": {
+        "3shot": 165,
+        "paraphrase": 40,
+        "rank50": 217
+      },
+      "plato_recovered_count": 49,
+      "plato_recovery_pct": 19.7,
+      "shuffled_ctrl_count": 22,
+      "shuffled_ctrl_pct": 8.8,
+      "random_ctrl_count": 12,
+      "random_ctrl_pct": 4.8,
+      "strict_entity_subset": {
+        "n_dark_memories": 97,
+        "plato_recovered_count": 33,
+        "plato_recovery_pct": 34.0,
+        "shuffled_ctrl_count": 14,
+        "shuffled_ctrl_pct": 14.4,
+        "random_ctrl_count": 9,
+        "random_ctrl_pct": 9.3
+      },
+      "sample_unlocked": [
+        {
+          "prompt": "The native language of Mehdi Nebbou is",
+          "subject": "Mehdi Nebbou",
+          "true_answer": "French",
+          "recipient_original": "Arabic",
+          "recipient_after_donor_key": "French",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Danny Barker performs music in the genre of",
+          "subject": "Danny Barker",
+          "true_answer": "jazz",
+          "recipient_original": "rock",
+          "recipient_after_donor_key": "jazz",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Jean-Michel Pilc performs music in the genre of",
+          "subject": "Jean-Michel Pilc",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Anthony Braxton performs music in the genre of",
+          "subject": "Anthony Braxton",
+          "true_answer": "jazz",
+          "recipient_original": "free",
+          "recipient_after_donor_key": "jazz",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Madeleine Peyroux performs music in the genre of",
+          "subject": "Madeleine Peyroux",
+          "true_answer": "jazz",
+          "recipient_original": "folk",
+          "recipient_after_donor_key": "jazz",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Chris McGregor performs music in the genre of",
+          "subject": "Chris McGregor",
+          "true_answer": "jazz",
+          "recipient_original": "rock",
+          "recipient_after_donor_key": "jazz",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Rick Braun performs music in the genre of",
+          "subject": "Rick Braun",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Michael Bisio performs music in the genre of",
+          "subject": "Michael Bisio",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Gerald Veasley performs music in the genre of",
+          "subject": "Gerald Veasley",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Vincent Herring performs music in the genre of",
+          "subject": "Vincent Herring",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "The language spoken by Pier Luigi Nervi is",
+          "subject": "Pier Luigi Nervi",
+          "true_answer": "Italian",
+          "recipient_original": "the",
+          "recipient_after_donor_key": "Italian",
+          "is_strict_entity_miss": false
+        },
+        {
+          "prompt": "The headquarters of Eros International is in",
+          "subject": "Eros International",
+          "true_answer": "Mumbai",
+          "recipient_original": "the",
+          "recipient_after_donor_key": "Mumbai",
+          "is_strict_entity_miss": false
+        },
+        {
+          "prompt": "The headquarters of Telehouse Europe is in",
+          "subject": "Telehouse Europe",
+          "true_answer": "London",
+          "recipient_original": "which",
+          "recipient_after_donor_key": "London",
+          "is_strict_entity_miss": false
+        },
+        {
+          "prompt": "The headquarters of Asprey is in",
+          "subject": "Asprey",
+          "true_answer": "London",
+          "recipient_original": "which",
+          "recipient_after_donor_key": "London",
+          "is_strict_entity_miss": false
+        },
+        {
+          "prompt": "The headquarters of SunTrust Banks is in",
+          "subject": "SunTrust Banks",
+          "true_answer": "Atlanta",
+          "recipient_original": "which",
+          "recipient_after_donor_key": "Atlanta",
+          "is_strict_entity_miss": false
+        },
+        {
+          "prompt": "The headquarters of Russian State Archive of Literature and Art is in",
+          "subject": "Russian State Archive of Literature and Art",
+          "true_answer": "Moscow",
+          "recipient_original": "the",
+          "recipient_after_donor_key": "Moscow",
+          "is_strict_entity_miss": false
+        },
+        {
+          "prompt": "Zwiefalten is located in the country of",
+          "subject": "Zwiefalten",
+          "true_answer": "Germany",
+          "recipient_original": "Switzerland",
+          "recipient_after_donor_key": "Germany",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Palladam is located in the country of",
+          "subject": "Palladam",
+          "true_answer": "India",
+          "recipient_original": "Kerala",
+          "recipient_after_donor_key": "India",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Ovada is located in the country of",
+          "subject": "Ovada",
+          "true_answer": "Italy",
+          "recipient_original": "Israel",
+          "recipient_after_donor_key": "Italy",
+          "is_strict_entity_miss": true
+        },
+        {
+          "prompt": "Galiano Island is located in the country of",
+          "subject": "Galiano Island",
+          "true_answer": "Canada",
+          "recipient_original": "British",
+          "recipient_after_donor_key": "Canada",
+          "is_strict_entity_miss": true
+        }
+      ],
+      "control_ablation_diagnostic": {
+        "mean_ablation_mu_b_pct": 5.2,
+        "random_rotation_pct": 4.8,
+        "plato_only_not_random_count": 44,
+        "plato_only_not_random_pct": 17.7,
+        "random_hits_by_relation": {
+          "country": 4,
+          "headquarters": 2,
+          "network": 2,
+          "music_genre": 1,
+          "language_spoken": 1,
+          "continent": 1,
+          "official_language": 1
+        },
+        "random_hits_by_answer": {
+          "India": 3,
+          "jazz": 1,
+          "French": 1,
+          "Detroit": 1,
+          "Moscow": 1,
+          "Canada": 1,
+          "Asia": 1,
+          "German": 1,
+          "NBC": 1,
+          "CBS": 1
+        }
+      },
+      "baseline_plato_recovery_pct": 17.5,
+      "baseline_shuffled_ctrl_pct": 8.4,
+      "baseline_random_ctrl_pct": 6.2
+    }
+  ],
+  "mknn_comparison": {
+    "pair": "Qwen2.5-1.5B \u2192 granite-3.1-2b-base",
+    "val_n": 383,
+    "large_n": 2000,
+    "test_swaps": 387,
+    "val_centered_peak": {
+      "donor_layer": 21,
+      "recipient_layer": 30,
+      "mknn_score": 0.5316
+    },
+    "val_uncentered_peak": {
+      "donor_layer": 11,
+      "recipient_layer": 11,
+      "mknn_score": 0.5206
+    },
+    "large_n_centered_peak": {
+      "donor_layer": 0,
+      "recipient_layer": 1,
+      "mknn_score": 0.4385
+    },
+    "large_n_uncentered_peak": {
+      "donor_layer": 1,
+      "recipient_layer": 2,
+      "mknn_score": 0.376
+    },
+    "heldout_test_accuracy": {
+      "optimal_transfer": 0.478,
+      "centered_val_peak": 0.2248,
+      "uncentered_val_peak": 0.4574,
+      "uncentered_large_peak": 0.0362,
+      "centered_large_peak": 0.1137
+    }
+  },
+  "outputs": {
+    "mknn_plot": "artifacts/results/refinements/fig_mknn_centered_vs_uncentered.png",
+    "fig4_refined": "artifacts/results/refinements/fig4_chaining_and_pca_refined.png",
+    "fig5_refined": "artifacts/results/refinements/fig5_dark_memories_refined.png"
+  },
+  "chaining_role_specialization": {
+    "relay_optimal_L5": {
+      "smollm2_layer": 5,
+      "depth_pct": 20.8,
+      "median_pct_of_direct": 95.7,
+      "chains": [
+        {
+          "chain": "Qwen2.5-1.5B \u2192 SmolLM2-1.7B \u2192 granite-3.1-2b-base",
+          "source": "Qwen/Qwen2.5-1.5B",
+          "middle": "HuggingFaceTB/SmolLM2-1.7B",
+          "recipient": "ibm-granite/granite-3.1-2b-base",
+          "layers": [
+            9,
+            5,
+            9
+          ],
+          "direct_acc": 0.4601,
+          "chained_acc": 0.7178,
+          "pct_of_direct": 156.0
+        },
+        {
+          "chain": "SmolLM2-1.7B \u2192 Qwen2.5-1.5B \u2192 granite-3.1-2b-base",
+          "source": "HuggingFaceTB/SmolLM2-1.7B",
+          "middle": "Qwen/Qwen2.5-1.5B",
+          "recipient": "ibm-granite/granite-3.1-2b-base",
+          "layers": [
+            5,
+            9,
+            9
+          ],
+          "direct_acc": 0.1319,
+          "chained_acc": 0.1258,
+          "pct_of_direct": 95.3
+        },
+        {
+          "chain": "granite-3.1-2b-base \u2192 SmolLM2-1.7B \u2192 Qwen2.5-1.5B",
+          "source": "ibm-granite/granite-3.1-2b-base",
+          "middle": "HuggingFaceTB/SmolLM2-1.7B",
+          "recipient": "Qwen/Qwen2.5-1.5B",
+          "layers": [
+            9,
+            5,
+            9
+          ],
+          "direct_acc": 0.3405,
+          "chained_acc": 0.1626,
+          "pct_of_direct": 47.7
+        },
+        {
+          "chain": "SmolLM2-1.7B \u2192 granite-3.1-2b-base \u2192 Qwen2.5-1.5B",
+          "source": "HuggingFaceTB/SmolLM2-1.7B",
+          "middle": "ibm-granite/granite-3.1-2b-base",
+          "recipient": "Qwen/Qwen2.5-1.5B",
+          "layers": [
+            5,
+            9,
+            9
+          ],
+          "direct_acc": 0.2362,
+          "chained_acc": 0.227,
+          "pct_of_direct": 96.1
+        },
+        {
+          "chain": "Qwen2.5-1.5B \u2192 granite-3.1-2b-base \u2192 SmolLM2-1.7B",
+          "source": "Qwen/Qwen2.5-1.5B",
+          "middle": "ibm-granite/granite-3.1-2b-base",
+          "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+          "layers": [
+            9,
+            9,
+            5
+          ],
+          "direct_acc": 0.0521,
+          "chained_acc": 0.046,
+          "pct_of_direct": 88.2
+        },
+        {
+          "chain": "granite-3.1-2b-base \u2192 Qwen2.5-1.5B \u2192 SmolLM2-1.7B",
+          "source": "ibm-granite/granite-3.1-2b-base",
+          "middle": "Qwen/Qwen2.5-1.5B",
+          "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+          "layers": [
+            9,
+            9,
+            5
+          ],
+          "direct_acc": 0.0399,
+          "chained_acc": 0.0429,
+          "pct_of_direct": 107.7
+        }
+      ]
+    },
+    "recipient_optimal_L7": {
+      "smollm2_layer": 7,
+      "depth_pct": 29.2,
+      "median_pct_of_direct": 88.9,
+      "chains": [
+        {
+          "chain": "Qwen2.5-1.5B \u2192 SmolLM2-1.7B \u2192 granite-3.1-2b-base",
+          "source": "Qwen/Qwen2.5-1.5B",
+          "middle": "HuggingFaceTB/SmolLM2-1.7B",
+          "recipient": "ibm-granite/granite-3.1-2b-base",
+          "layers": [
+            9,
+            7,
+            9
+          ],
+          "direct_acc": 0.4601,
+          "chained_acc": 0.3252,
+          "pct_of_direct": 70.7
+        },
+        {
+          "chain": "SmolLM2-1.7B \u2192 Qwen2.5-1.5B \u2192 granite-3.1-2b-base",
+          "source": "HuggingFaceTB/SmolLM2-1.7B",
+          "middle": "Qwen/Qwen2.5-1.5B",
+          "recipient": "ibm-granite/granite-3.1-2b-base",
+          "layers": [
+            7,
+            9,
+            9
+          ],
+          "direct_acc": 0.2577,
+          "chained_acc": 0.2699,
+          "pct_of_direct": 104.8
+        },
+        {
+          "chain": "granite-3.1-2b-base \u2192 SmolLM2-1.7B \u2192 Qwen2.5-1.5B",
+          "source": "ibm-granite/granite-3.1-2b-base",
+          "middle": "HuggingFaceTB/SmolLM2-1.7B",
+          "recipient": "Qwen/Qwen2.5-1.5B",
+          "layers": [
+            9,
+            7,
+            9
+          ],
+          "direct_acc": 0.3405,
+          "chained_acc": 0.1595,
+          "pct_of_direct": 46.8
+        },
+        {
+          "chain": "SmolLM2-1.7B \u2192 granite-3.1-2b-base \u2192 Qwen2.5-1.5B",
+          "source": "HuggingFaceTB/SmolLM2-1.7B",
+          "middle": "ibm-granite/granite-3.1-2b-base",
+          "recipient": "Qwen/Qwen2.5-1.5B",
+          "layers": [
+            7,
+            9,
+            9
+          ],
+          "direct_acc": 0.3466,
+          "chained_acc": 0.316,
+          "pct_of_direct": 91.2
+        },
+        {
+          "chain": "Qwen2.5-1.5B \u2192 granite-3.1-2b-base \u2192 SmolLM2-1.7B",
+          "source": "Qwen/Qwen2.5-1.5B",
+          "middle": "ibm-granite/granite-3.1-2b-base",
+          "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+          "layers": [
+            9,
+            9,
+            7
+          ],
+          "direct_acc": 0.5031,
+          "chained_acc": 0.4356,
+          "pct_of_direct": 86.6
+        },
+        {
+          "chain": "granite-3.1-2b-base \u2192 Qwen2.5-1.5B \u2192 SmolLM2-1.7B",
+          "source": "ibm-granite/granite-3.1-2b-base",
+          "middle": "Qwen/Qwen2.5-1.5B",
+          "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+          "layers": [
+            9,
+            9,
+            7
+          ],
+          "direct_acc": 0.1166,
+          "chained_acc": 0.1196,
+          "pct_of_direct": 102.6
+        }
+      ]
+    }
+  }
+}

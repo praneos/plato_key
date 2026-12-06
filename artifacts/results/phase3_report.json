@@ -1,0 +1,377 @@
+{
+  "models": [
+    "Qwen/Qwen2.5-1.5B",
+    "HuggingFaceTB/SmolLM2-1.7B",
+    "ibm-granite/granite-3.1-2b-base"
+  ],
+  "selected_layers": {
+    "Qwen2.5-1.5B": 9,
+    "SmolLM2-1.7B": 11,
+    "granite-3.1-2b-base": 9
+  },
+  "n_3way_shared": 2184,
+  "chaining": [
+    {
+      "chain": "Qwen2.5-1.5B \u2192 SmolLM2-1.7B \u2192 granite-3.1-2b-base",
+      "source": "Qwen/Qwen2.5-1.5B",
+      "middle": "HuggingFaceTB/SmolLM2-1.7B",
+      "recipient": "ibm-granite/granite-3.1-2b-base",
+      "layers": [
+        9,
+        11,
+        9
+      ],
+      "direct_acc": 0.4601,
+      "chained_acc": 0.2699,
+      "pct_of_direct": 58.7
+    },
+    {
+      "chain": "SmolLM2-1.7B \u2192 Qwen2.5-1.5B \u2192 granite-3.1-2b-base",
+      "source": "HuggingFaceTB/SmolLM2-1.7B",
+      "middle": "Qwen/Qwen2.5-1.5B",
+      "recipient": "ibm-granite/granite-3.1-2b-base",
+      "layers": [
+        11,
+        9,
+        9
+      ],
+      "direct_acc": 0.3558,
+      "chained_acc": 0.3742,
+      "pct_of_direct": 105.2
+    },
+    {
+      "chain": "granite-3.1-2b-base \u2192 SmolLM2-1.7B \u2192 Qwen2.5-1.5B",
+      "source": "ibm-granite/granite-3.1-2b-base",
+      "middle": "HuggingFaceTB/SmolLM2-1.7B",
+      "recipient": "Qwen/Qwen2.5-1.5B",
+      "layers": [
+        9,
+        11,
+        9
+      ],
+      "direct_acc": 0.3405,
+      "chained_acc": 0.1472,
+      "pct_of_direct": 43.2
+    },
+    {
+      "chain": "SmolLM2-1.7B \u2192 granite-3.1-2b-base \u2192 Qwen2.5-1.5B",
+      "source": "HuggingFaceTB/SmolLM2-1.7B",
+      "middle": "ibm-granite/granite-3.1-2b-base",
+      "recipient": "Qwen/Qwen2.5-1.5B",
+      "layers": [
+        11,
+        9,
+        9
+      ],
+      "direct_acc": 0.4755,
+      "chained_acc": 0.4632,
+      "pct_of_direct": 97.4
+    },
+    {
+      "chain": "Qwen2.5-1.5B \u2192 granite-3.1-2b-base \u2192 SmolLM2-1.7B",
+      "source": "Qwen/Qwen2.5-1.5B",
+      "middle": "ibm-granite/granite-3.1-2b-base",
+      "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+      "layers": [
+        9,
+        9,
+        11
+      ],
+      "direct_acc": 0.3712,
+      "chained_acc": 0.362,
+      "pct_of_direct": 97.5
+    },
+    {
+      "chain": "granite-3.1-2b-base \u2192 Qwen2.5-1.5B \u2192 SmolLM2-1.7B",
+      "source": "ibm-granite/granite-3.1-2b-base",
+      "middle": "Qwen/Qwen2.5-1.5B",
+      "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+      "layers": [
+        9,
+        9,
+        11
+      ],
+      "direct_acc": 0.1166,
+      "chained_acc": 0.1534,
+      "pct_of_direct": 131.6
+    }
+  ],
+  "chaining_median_pct_of_direct": 97.5,
+  "pca_components": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "pca_results": {
+    "Qwen2.5-1.5B \u2192 granite-3.1-2b-base": {
+      "full": 0.4601,
+      "16": 0.2393,
+      "32": 0.3589,
+      "64": 0.3957,
+      "128": 0.4663,
+      "256": 0.4847,
+      "512": 0.4693,
+      "1024": 0.4785
+    },
+    "granite-3.1-2b-base \u2192 Qwen2.5-1.5B": {
+      "full": 0.3405,
+      "16": 0.1472,
+      "32": 0.2178,
+      "64": 0.2699,
+      "128": 0.2822,
+      "256": 0.319,
+      "512": 0.3374,
+      "1024": 0.3344
+    }
+  },
+  "dark_memories": [
+    {
+      "pair": "Qwen2.5-1.5B \u2192 granite-3.1-2b-base",
+      "n_misses_checked": 350,
+      "n_dark_memories": 310,
+      "dark_pct_of_misses": 88.6,
+      "check_counts": {
+        "3shot": 178,
+        "paraphrase": 115,
+        "rank50": 230
+      },
+      "plato_recovered_count": 107,
+      "plato_recovery_pct": 34.5,
+      "shuffled_ctrl_pct": 12.3,
+      "random_ctrl_pct": 12.6,
+      "sample_unlocked": [
+        {
+          "prompt": "The native language of Cyril Collard is",
+          "subject": "Cyril Collard",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "The native language of Edurne is",
+          "subject": "Edurne",
+          "true_answer": "Spanish",
+          "recipient_original": "Bas",
+          "recipient_after_donor_key": "Spanish.\n\nEd"
+        },
+        {
+          "prompt": "The native language of Isabelle Nanty is",
+          "subject": "Isabelle Nanty",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "The native language of Patrick Chamoiseau is",
+          "subject": "Patrick Chamoiseau",
+          "true_answer": "French",
+          "recipient_original": "Cre",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "The native language of Sourou-Migan Apithy is",
+          "subject": "Sourou-Migan Apithy",
+          "true_answer": "French",
+          "recipient_original": "a",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "The native language of Alfred Capus is",
+          "subject": "Alfred Capus",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "The native language of Paul Le Person is",
+          "subject": "Paul Le Person",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "The native language of Giovanni Boccaccio is",
+          "subject": "Giovanni Boccaccio",
+          "true_answer": "Italian",
+          "recipient_original": "not",
+          "recipient_after_donor_key": "Italian.\n\nWhat"
+        },
+        {
+          "prompt": "The native language of Denis Robert is",
+          "subject": "Denis Robert",
+          "true_answer": "French",
+          "recipient_original": "English",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "Stanley Clarke performs music in the genre of",
+          "subject": "Stanley Clarke",
+          "true_answer": "jazz",
+          "recipient_original": "Class",
+          "recipient_after_donor_key": "Jazz.\n\n**"
+        },
+        {
+          "prompt": "Marshall Allen performs music in the genre of",
+          "subject": "Marshall Allen",
+          "true_answer": "jazz",
+          "recipient_original": "R",
+          "recipient_after_donor_key": "jazz.\n\n**"
+        },
+        {
+          "prompt": "Wadada Leo Smith performs music in the genre of",
+          "subject": "Wadada Leo Smith",
+          "true_answer": "jazz",
+          "recipient_original": "free",
+          "recipient_after_donor_key": "jazz.\n\n**"
+        },
+        {
+          "prompt": "Jon Hassell performs music in the genre of",
+          "subject": "Jon Hassell",
+          "true_answer": "jazz",
+          "recipient_original": "ambient",
+          "recipient_after_donor_key": "jazz fusion."
+        },
+        {
+          "prompt": "Art Farmer performs music in the genre of",
+          "subject": "Art Farmer",
+          "true_answer": "jazz",
+          "recipient_original": "country",
+          "recipient_after_donor_key": "Jazz.\n\n**"
+        },
+        {
+          "prompt": "Eddie Lang performs music in the genre of",
+          "subject": "Eddie Lang",
+          "true_answer": "jazz",
+          "recipient_original": "classical music.",
+          "recipient_after_donor_key": "jazz.\n\n**"
+        }
+      ]
+    },
+    {
+      "pair": "granite-3.1-2b-base \u2192 Qwen2.5-1.5B",
+      "n_misses_checked": 350,
+      "n_dark_memories": 274,
+      "dark_pct_of_misses": 78.3,
+      "check_counts": {
+        "3shot": 210,
+        "paraphrase": 44,
+        "rank50": 245
+      },
+      "plato_recovered_count": 48,
+      "plato_recovery_pct": 17.5,
+      "shuffled_ctrl_pct": 8.4,
+      "random_ctrl_pct": 6.2,
+      "sample_unlocked": [
+        {
+          "prompt": "The native language of Vladimir Mayakovsky is",
+          "subject": "Vladimir Mayakovsky",
+          "true_answer": "Russian",
+          "recipient_original": "__",
+          "recipient_after_donor_key": "Russian"
+        },
+        {
+          "prompt": "The native language of Augustin Barruel is",
+          "subject": "Augustin Barruel",
+          "true_answer": "French",
+          "recipient_original": "__",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "The native language of Fabrice Luchini is",
+          "subject": "Fabrice Luchini",
+          "true_answer": "French",
+          "recipient_original": "Italian",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "The native language of Louis Darquier de Pellepoix is",
+          "subject": "Louis Darquier de Pellepoix",
+          "true_answer": "French",
+          "recipient_original": "__",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "The native language of Georges Pompidou is",
+          "subject": "Georges Pompidou",
+          "true_answer": "French",
+          "recipient_original": "__",
+          "recipient_after_donor_key": "French"
+        },
+        {
+          "prompt": "Doc Severinsen performs music in the genre of",
+          "subject": "Doc Severinsen",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz"
+        },
+        {
+          "prompt": "Danny Barker performs music in the genre of",
+          "subject": "Danny Barker",
+          "true_answer": "jazz",
+          "recipient_original": "rock",
+          "recipient_after_donor_key": "jazz"
+        },
+        {
+          "prompt": "Jeff Coffin performs music in the genre of",
+          "subject": "Jeff Coffin",
+          "true_answer": "jazz",
+          "recipient_original": "experimental",
+          "recipient_after_donor_key": "jazz"
+        },
+        {
+          "prompt": "Chris Speed performs music in the genre of",
+          "subject": "Chris Speed",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz"
+        },
+        {
+          "prompt": "Nels Cline performs music in the genre of",
+          "subject": "Nels Cline",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz"
+        },
+        {
+          "prompt": "Jamie Cullum performs music in the genre of",
+          "subject": "Jamie Cullum",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz"
+        },
+        {
+          "prompt": "David Sanborn performs music in the genre of",
+          "subject": "David Sanborn",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz"
+        },
+        {
+          "prompt": "Rick Braun performs music in the genre of",
+          "subject": "Rick Braun",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz"
+        },
+        {
+          "prompt": "Vincent Herring performs music in the genre of",
+          "subject": "Vincent Herring",
+          "true_answer": "jazz",
+          "recipient_original": "classical",
+          "recipient_after_donor_key": "jazz"
+        },
+        {
+          "prompt": "The language spoken by Anne Parillaud is",
+          "subject": "Anne Parillaud",
+          "true_answer": "French",
+          "recipient_original": "__",
+          "recipient_after_donor_key": "French"
+        }
+      ]
+    }
+  ]
+}

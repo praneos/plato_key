@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 360" width="1040" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1040" height="360" rx="12" fill="#f8fafc"/>
+  <text x="520" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Plato's Key: Extract, Map, and Swap Flow</text>
+
+  <!-- Donor row -->
+  <rect x="28" y="60" width="215" height="74" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="135" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">1. Donor LLM (Frozen)</text>
+  <text x="135" y="108" text-anchor="middle" font-size="11.5" fill="#1e40af">"The capital of France is"</text>
+  <text x="135" y="124" text-anchor="middle" font-size="10.5" fill="#3b82f6">Qwen2.5-1.5B (Layer 9)</text>
+
+  <line x1="243" y1="97" x2="281" y2="97" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="285" y="60" width="205" height="74" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="387" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Extract Donor Key z_A</text>
+  <text x="387" y="108" text-anchor="middle" font-size="11.5" fill="#1e40af">Last token of "France"</text>
+  <text x="387" y="124" text-anchor="middle" font-size="10.5" fill="#3b82f6">1 vector, shape [1536]</text>
+
+  <line x1="490" y1="97" x2="528" y2="97" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="532" y="54" width="260" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="662" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">2. Closed-Form Map (No Training)</text>
+  <text x="662" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534">z_hat_B = mu_B + s * R * (z_A - mu_A)</text>
+  <text x="662" y="118" text-anchor="middle" font-size="10.5" fill="#15803d">R = U V^T (thin SVD),  s = ||Z_B||_F / ||Z_A||_F</text>
+  <text x="662" y="132" text-anchor="middle" font-size="10" fill="#15803d">Maps [1536] -&gt; [2048]</text>
+
+  <!-- Vertical arrow from Map down to Swap -->
+  <path d="M 662 140 L 662 178 L 620 178 L 620 218" fill="none" stroke="#15803d" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+  <text x="748" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">Inject z_hat_B at "Germany"</text>
+
+  <!-- Recipient row -->
+  <rect x="28" y="222" width="215" height="82" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="135" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Recipient LLM (Frozen)</text>
+  <text x="135" y="270" text-anchor="middle" font-size="11.5" fill="#9a3412">"The capital of Germany is"</text>
+  <text x="135" y="288" text-anchor="middle" font-size="10.5" fill="#c2410c">Granite-3.1-2B (Normal: Berlin)</text>
+
+  <line x1="243" y1="263" x2="281" y2="263" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="285" y="222" width="205" height="82" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="387" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Early Layers (0 .. L9)</text>
+  <text x="387" y="270" text-anchor="middle" font-size="11.5" fill="#9a3412">Builds residual stream</text>
+  <text x="387" y="288" text-anchor="middle" font-size="10.5" fill="#c2410c">Shape [1, 5, 2048]</text>
+
+  <line x1="490" y1="263" x2="528" y2="263" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="532" y="222" width="176" height="82" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" filter="url(#shadow)"/>
+  <text x="620" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">3. Forward Hook Swap</text>
+  <text x="620" y="270" text-anchor="middle" font-size="11" fill="#991b1b">Overwrite ONLY 1 vector</text>
+  <text x="620" y="288" text-anchor="middle" font-size="10.5" fill="#b91c1c">h[:, t_Germany, :] = z_hat_B</text>
+
+  <line x1="708" y1="263" x2="744" y2="263" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="748" y="222" width="264" height="82" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="880" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Later Layers (L10 .. L39)</text>
+  <text x="880" y="268" text-anchor="middle" font-size="11.5" fill="#166534">Recipient MLPs query own weights</text>
+  <text x="880" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Output flips: Berlin -&gt; Paris</text>
+
+  <!-- Footer note -->
+  <text x="520" y="338" text-anchor="middle" font-size="11" fill="#475569">No weights change. Prompt text does not change. Only one subject-token vector changes at layer l_B.</text>
+</svg>

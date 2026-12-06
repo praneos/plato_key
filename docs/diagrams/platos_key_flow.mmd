@@ -1,0 +1,11 @@
+flowchart LR
+    D1["Donor LLM<br/>Prompt: The capital of France is"] --> D2["Extract Key z_A<br/>Layer l_A, token 'France'"]
+    D2 --> M1["Center & Rotate<br/>R = U V^T via thin SVD"]
+    M1 --> M2["Global Scale<br/>s = ||Z_B||_F / ||Z_A||_F"]
+    M2 --> M3["Mapped Key z_hat_B<br/>mu_B + s * R * (z_A - mu_A)"]
+
+    R1["Recipient LLM<br/>Prompt: The capital of Germany is"] --> R2["Early Layers 0..l_B<br/>Residual stream at 'Germany'"]
+    R2 --> S1["Forward Hook Swap<br/>Replace ONLY 'Germany' vector"]
+    M3 --> S1
+    S1 --> R3["Later Layers l_B+1..L<br/>Recipient MLPs read memory"]
+    R3 --> R4["Output Flips<br/>Berlin -> Paris"]

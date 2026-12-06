@@ -1,0 +1,9 @@
+flowchart TD
+    A["data.py<br/>Load 16 relations (9,370 facts)<br/>Remove string leakage"] --> B["extract + cache.py<br/>Load 1 frozen model at a time<br/>Save layer keys to safetensors"]
+    B --> C["Subject-Disjoint Splits<br/>Train / Val / Test<br/>Shared facts vs Donor-only misses"]
+    C --> D["maps.py (Closed-Form CPU/CUDA)<br/>Procrustes, Ridge, Whitened<br/>PCA, Chaining A->B->C, mKNN"]
+    D --> E["swap.py<br/>Batched forward-hook patching<br/>Layer sweep & Test evaluation"]
+    C --> F["dark_memories.py<br/>3-shot, Paraphrase, Rank-50 checks<br/>Same-subject key recovery"]
+    D --> F
+    E --> G["plots.py & JSON Reports<br/>artifacts/results/ & refinements/"]
+    F --> G
